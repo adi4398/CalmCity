@@ -1,0 +1,114 @@
+:root {
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+  
+  /* Core Colors */
+  --bg-deep: #0a0b10;
+  --bg-glass: rgba(18, 20, 30, 0.65);
+  --bg-glass-solid: rgba(25, 27, 40, 0.9);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-main: #f0f0f5;
+  --text-muted: #8e93a6;
+  
+  /* Glowing / Vibrant Accents */
+  --accent-calm: #10b981; /* Emerald Green */
+  --accent-calm-glow: rgba(16, 185, 129, 0.4);
+  --accent-parking: #3b82f6; /* Blue */
+  --accent-parking-glow: rgba(59, 130, 246, 0.4);
+  --accent-panic: #ef4444;   /* Red */
+  --accent-panic-glow: rgba(239, 68, 68, 0.4);
+  --accent-safe: #8b5cf6;    /* Purple */
+  --accent-safe-glow: rgba(139, 92, 246, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-main);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 20%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Glass panel utility */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Button aesthetics */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-calm), #059669);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px var(--accent-calm-glow);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 16px var(--accent-calm-glow);
+}
+
+.btn-parking {
+  background: linear-gradient(135deg, var(--accent-parking), #2563eb);
+  box-shadow: 0 4px 12px var(--accent-parking-glow);
+}
+
+.btn-panic {
+  background: linear-gradient(135deg, var(--accent-panic), #dc2626);
+  box-shadow: 0 4px 12px var(--accent-panic-glow);
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  max-width: 480px; /* Mobile focused view */
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-deep); /* Force dark mode constraint in demo container */
+  box-shadow: 0 0 50px rgba(0,0,0,0.5);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-glass);
+  border-radius: 3px;
+}
